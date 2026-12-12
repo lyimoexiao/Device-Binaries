@@ -22,6 +22,12 @@ def make_driver(source: bytes) -> bytes:
         ("Honor the reported partner on an unidentified production board", 0x786C, "68010034", "1f2003d5"),
         ("Retry power protocol discovery without clearing platform type", 0xB174, "28d107b9", "1f2003d5"),
         ("Retry transient status errors without clearing platform type", 0xB20C, "28d107b9", "1f2003d5"),
+        ("Detach a previous host before accepting UFP without a sampled disconnect", 0xB35C,
+         "080900716100005401000014bd0000140100001401000014",
+         "c8000836480000b0082545b91f05007100feff54bb000014"),
+        ("Detach a previous peripheral before accepting DFP without a sampled disconnect", 0xB3A4,
+         "080900716100005401000014ab0000140100001401000014",
+         "c8000836480000b0082545b91f110071c0fbff54a9000014"),
     )
     for reason, offset, before, after in changes:
         expected = bytes.fromhex(before)
