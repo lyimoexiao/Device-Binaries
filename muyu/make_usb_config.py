@@ -18,6 +18,10 @@ def make_driver(source: bytes) -> bytes:
         ("Enable controller startup on Type-C attach", 0xF713, "00", "01"),
         ("Keep dual-role detection armed after DFP", 0x7A24, "e8031f2a", "28008052"),
         ("Start the peripheral on UFP and retain dual-role detection", 0x7A84, "e8031f2a", "28008052"),
+        ("Consult the Type-C controller on an unidentified production board", 0xB08C, "48030035", "1a000014"),
+        ("Honor the reported partner on an unidentified production board", 0x786C, "68010034", "1f2003d5"),
+        ("Retry power protocol discovery without clearing platform type", 0xB174, "28d107b9", "1f2003d5"),
+        ("Retry transient status errors without clearing platform type", 0xB20C, "28d107b9", "1f2003d5"),
     )
     for reason, offset, before, after in changes:
         expected = bytes.fromhex(before)
